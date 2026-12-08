@@ -5,7 +5,8 @@ import { MovingPlatform } from '@/entities/MovingPlatform';
 import { Npc } from '@/entities/Npc';
 import { Walker } from '@/entities/enemies/Walker';
 import { MossHopper } from '@/entities/enemies/MossHopper';
-
+import { Spring } from '@/entities/Spring';
+import { Checkpoint } from '@/entities/Checkpoint';
 /**
  * ┌──────────────────────────────────────────────────────────────────┐
  * │  YOUR GAME LIVES HERE                                            │
@@ -30,6 +31,14 @@ registerEntity('goal', (scene, spec) => new Goal(scene, spec.x, spec.y));
 
 registerEntity('enemy.moss-hopper', (scene, spec) =>
   new MossHopper(scene, spec.x, spec.y),
+);
+
+registerEntity('checkpoint', (scene, spec) =>
+  new Checkpoint(scene, spec.x, spec.y),
+);
+
+registerEntity('spring', (scene, spec) =>
+  new Spring(scene, spec.x, spec.y),
 );
 registerEntity('platform.moving', (scene, spec) => {
   return new MovingPlatform(scene, spec.x, spec.y, {

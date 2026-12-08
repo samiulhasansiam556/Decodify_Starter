@@ -13,7 +13,7 @@
     "^": "spike",
     "S": "spring"
   },
-  "hint": "Use the springs to reach the high platforms and collect the coins.",
+  "hint": "Use checkpoints, springs, and moving platforms to reach high areas and collect every coin!",
   "map": [
     "................................................",
     "................................................",
@@ -36,9 +36,31 @@
     { "type": "coin", "x": 21, "y": 6 },
     { "type": "coin", "x": 32, "y": 5 },
     { "type": "coin", "x": 41, "y": 10 },
+
+    { "type": "checkpoint", "x": 10, "y": 12 },
+
     { "type": "spring", "x": 14, "y": 12 },
-    { "type": "spring", "x": 28, "y": 12 },
+    { "type": "spring", "x": 31, "y": 12 },
+
     { "type": "enemy.moss-hopper", "x": 36, "y": 12 },
+
+    {
+      "type": "platform.moving",
+      "x": 15,
+      "y": 8,
+      "dx": 4,
+      "dy": 0,
+      "speed": 75
+    },
+    {
+      "type": "platform.moving",
+      "x": 28,
+      "y": 7,
+      "dx": 4,
+      "dy": 0,
+      "speed": 75
+    },
+
     { "type": "goal", "x": 45, "y": 12 }
   ]
 }

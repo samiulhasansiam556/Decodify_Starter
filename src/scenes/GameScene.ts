@@ -19,6 +19,7 @@ import { LevelManager } from '@/systems/LevelManager';
 import { save } from '@/systems/SaveManager';
 import { TuningPanel } from '@/ui/TuningPanel';
 import type { LevelDef, RunResult } from '@/types';
+import type { Checkpoint } from '@/entities/Checkpoint';
 
 export interface WorldGroups {
   coins: Phaser.Physics.Arcade.Group;
@@ -27,6 +28,7 @@ export interface WorldGroups {
   springs: Phaser.Physics.Arcade.StaticGroup;
   hazards: Phaser.Physics.Arcade.StaticGroup;
   platforms: Phaser.Physics.Arcade.Group;
+  checkpoints: Phaser.Physics.Arcade.StaticGroup;
 }
 
 interface GameSceneData {
@@ -51,7 +53,7 @@ export class GameScene extends Phaser.Scene {
   private tuning?: TuningPanel;
   /** Last-seen platform positions, so we can compute their per-frame motion. */
   private platformPrev = new Map<MovingPlatform, { x: number; y: number }>();
-
+ private checkpointSpawn = { x: 0, y: 0 };
   constructor() {
     super(SCENES.GAME);
   }
@@ -83,6 +85,7 @@ export class GameScene extends Phaser.Scene {
       springs: this.physics.add.staticGroup(),
       hazards: this.physics.add.staticGroup(),
       platforms: this.physics.add.group({ allowGravity: false }),
+      checkpoints: this.physics.add.staticGroup(),
     };
 
     this.level = new LevelManager(this, def);
@@ -90,6 +93,7 @@ export class GameScene extends Phaser.Scene {
 
     const spawn = this.level.tileToWorld(def.playerStart.x, def.playerStart.y);
     this.player = createPlayer(this, spawn.x, spawn.y);
+    this.checkpointSpawn = { x: spawn.x, y: spawn.y };
 
     this.setupCamera();
     this.setupCollisions();
@@ -154,6 +158,7 @@ export class GameScene extends Phaser.Scene {
       this.handleCoin(object as Coin);
     });
 
+    
     this.physics.add.overlap(this.player, this.groups.enemies, (_p, object) => {
       this.handleEnemy(object as Enemy);
     });
@@ -169,6 +174,14 @@ export class GameScene extends Phaser.Scene {
     this.physics.add.overlap(this.player, this.groups.npcs, (_p, object) => {
       (object as Npc).talk(this.time.now);
     });
+
+    this.physics.add.overlap(
+  this.player,
+  this.groups.checkpoints,
+  (_p, object) => {
+    this.handleCheckpoint(object as Checkpoint);
+  },
+);
 
     if (this.level.goal) {
       this.physics.add.overlap(this.player, this.level.goal, () => {
@@ -237,9 +250,17 @@ export class GameScene extends Phaser.Scene {
     this.cameras.main.shake(140, 0.009);
 
     this.time.delayedCall(780, () => {
-      if (alive) this.scene.restart({ levelId: this.levelDef.id });
-      else this.gameOver();
-    });
+  if (alive) {
+    this.player.revive(
+      this.checkpointSpawn.x,
+      this.checkpointSpawn.y,
+    );
+    this.dying = false;
+    this.cameras.main.startFollow(this.player, true, 0.14, 0.14);
+  } else {
+    this.gameOver();
+  }
+});
   }
 
   private gameOver(): void {
@@ -290,6 +311,19 @@ export class GameScene extends Phaser.Scene {
     this.scene.stop(SCENES.HUD);
     this.scene.start(SCENES.RESULT, result);
   }
+  private handleCheckpoint(checkpoint: Checkpoint): void {
+  if (!checkpoint.activate()) return;
+
+  this.checkpointSpawn = {
+    x: checkpoint.x,
+    y: checkpoint.y,
+  };
+
+  bus.emit('toast', { text: 'Checkpoint activated!' });
+
+  this.burst(checkpoint.x, checkpoint.y, 0x7ef2d0, 14);
+  this.cameras.main.flash(120, 126, 242, 208);
+}
 
   private pauseGame(): void {
     if (this.finished || this.dying) return;

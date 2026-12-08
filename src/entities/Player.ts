@@ -139,6 +139,22 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     return false;
   }
 
+  revive(x: number, y: number): void {
+  this.dead = false;
+  this.setActive(true);
+  this.setVisible(true);
+  this.setAlpha(1);
+  this.clearTint();
+  this.setPosition(x, y);
+
+  this.body.enable = true;
+  this.body.checkCollision.none = false;
+  this.body.reset(x, y);
+  this.body.setVelocity(0, 0);
+
+  this.play(PLAYER_ANIM.idle);
+}
+
   springBounce(): void {
     this.body.setVelocityY(-TUNING.springVelocity);
     this.jumpCutDone = false;

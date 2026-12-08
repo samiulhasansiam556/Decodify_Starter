@@ -1,16 +1,18 @@
 # Decodify — Decode December Hackathon
 
-Decodify is a 2D platformer game built with Phaser 3, TypeScript, and Vite for the Decode December Online Preliminary Hackathon.
+Decodify is a 2D platformer game developed with Phaser 3, TypeScript, and Vite for the Decode December Online Preliminary Hackathon.
 
-The game features four playable levels, collectible coins, enemy encounters, spring-based platforming, moving platforms, NPC dialogue, and a custom enemy.
+Players explore different levels, overcome platforming challenges, collect coins, avoid hazards, interact with NPCs, and discover hidden areas. The game introduces custom gameplay mechanics, moving platforms, springboards, and an original enemy.
 
 ## Features
 
-- Four playable levels with progressive platforming challenges.
+- Four playable levels with progressive challenges.
 - Custom Moss Hopper enemy with hopping movement.
-- Springboards for reaching elevated platforms.
-- Moving platforms and one-way platforms.
-- Coins, score, lives, and enemy-stomping mechanics.
+- Springboards for reaching elevated and difficult platforms.
+- Moving platforms that create dynamic traversal challenges.
+- Hidden areas and secret coin routes rewarding exploration.
+- One-way platforms and spike hazards.
+- Collectible coins, score, lives, and enemy-stomping mechanics.
 - NPC dialogue and level hint notifications.
 - Animated HUD feedback for score, coins, lives, and toast notifications.
 - Level progression, pause, restart, and result screens.
@@ -22,8 +24,8 @@ The game features four playable levels, collectible coins, enemy encounters, spr
 |---|---|---|
 | 1-1 | First Steps | Basic movement, jumping, coins, enemies, and spikes |
 | 1-2 | The Toolkit | NPC dialogue, springs, and moving platforms |
-| 1-3 | The Forgotten Forest | Elevated platforms, hidden coin routes, and spike hazards |
-| 1-4 | Springboard Summit | Spring-based platforming and the custom Moss Hopper enemy |
+| 1-3 | The Forgotten Forest | Secret elevated area, hidden coins, springs, moving platforms, and spike hazards |
+| 1-4 | Springboard Summit | Spring-based platforming, moving platforms, and custom Moss Hopper enemy |
 
 ## Custom Entity
 
@@ -39,6 +41,20 @@ The Moss Hopper is an original enemy introduced in Springboard Summit.
 Implementation: `src/entities/enemies/MossHopper.ts`
 
 Registration: `src/content/index.ts`
+
+## Gameplay Mechanics
+
+### Springboards
+Springboards launch the player upward, helping reach elevated platforms and otherwise difficult areas.
+
+### Moving Platforms
+Moving platforms travel between positions and allow players to cross gaps and reach elevated routes.
+
+### Secret Area
+The Forgotten Forest includes a hidden elevated platform with collectible coins. Players must use springboard movement and careful jumping to discover this area.
+
+### Hazards and Enemies
+Players must avoid spike hazards and enemy encounters while navigating each level.
 
 ## Controls
 
@@ -138,4 +154,8 @@ scripts/
 
 ## Submission
 
-This project is developed for the Decode December Online Preliminary Hackathon. The game retains the required Decodify identity and the Level Select `U` judge shortcut.
+This project is developed for the Decode December Online Preliminary Hackathon.
+
+The project retains the required Decodify identity and includes four playable levels, custom gameplay mechanics, exploration challenges, and the Level Select `U` judge shortcut.
+
+**Enjoy exploring Decodify!**
