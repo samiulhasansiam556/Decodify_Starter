@@ -98,7 +98,10 @@ export class HudScene extends Phaser.Scene {
     this.refreshStats();
     this.pulse(this.scoreText);
   }),
-  bus.on('lives:changed', () => this.refreshStats()),
+  bus.on('lives:changed', () => {
+  this.refreshStats();
+  this.pulse(this.livesText);
+}),
   bus.on('toast', ({ text }) => this.showToast(text)),
 );
 
