@@ -17,6 +17,7 @@ export class HudScene extends Phaser.Scene {
   private scoreText!: Phaser.GameObjects.Text;
   private livesText!: Phaser.GameObjects.Text;
   private toast!: Phaser.GameObjects.Text;
+  private toastTimer?: Phaser.Time.TimerEvent;
   private touch?: TouchControls;
   private unsubscribers: Array<() => void> = [];
   private levelId = '';
@@ -129,21 +130,40 @@ export class HudScene extends Phaser.Scene {
     this.livesText.setText(filled + empty);
   }
 
-  private showToast(text: string): void {
-    this.tweens.killTweensOf(this.toast);
-    this.toast.setText(text).setAlpha(0);
+ private showToast(text: string): void {
+  this.tweens.killTweensOf(this.toast);
+  this.toastTimer?.remove();
+  this.toastTimer = undefined;
 
-    this.tweens.add({
-      targets: this.toast,
-      alpha: 1,
-      duration: 180,
-      onComplete: () => {
-        this.time.delayedCall(4200, () => {
-          this.tweens.add({ targets: this.toast, alpha: 0, duration: 400 });
+  const targetY = GAME.HEIGHT - 74;
+
+  this.toast
+    .setText(text)
+    .setAlpha(0)
+    .setY(targetY + 14);
+
+  this.tweens.add({
+    targets: this.toast,
+    alpha: 1,
+    y: targetY,
+    duration: 220,
+    ease: 'Back.Out',
+    onComplete: () => {
+      this.toastTimer = this.time.delayedCall(3000, () => {
+        this.tweens.add({
+          targets: this.toast,
+          alpha: 0,
+          y: targetY - 10,
+          duration: 350,
+          ease: 'Sine.In',
+          onComplete: () => {
+            this.toast.setY(targetY);
+          },
         });
-      },
-    });
-  }
+      });
+    },
+  });
+}
 
   private pulse(target: Phaser.GameObjects.Text): void {
   this.tweens.killTweensOf(target);
