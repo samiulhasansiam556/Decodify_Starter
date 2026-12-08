@@ -4,6 +4,7 @@ import { Goal } from '@/entities/Goal';
 import { MovingPlatform } from '@/entities/MovingPlatform';
 import { Npc } from '@/entities/Npc';
 import { Walker } from '@/entities/enemies/Walker';
+import { MossHopper } from '@/entities/enemies/MossHopper';
 
 /**
  * ┌──────────────────────────────────────────────────────────────────┐
@@ -27,6 +28,9 @@ registerEntity('enemy.walker', (scene, spec) => new Walker(scene, spec.x, spec.y
 
 registerEntity('goal', (scene, spec) => new Goal(scene, spec.x, spec.y));
 
+registerEntity('enemy.moss-hopper', (scene, spec) =>
+  new MossHopper(scene, spec.x, spec.y),
+);
 registerEntity('platform.moving', (scene, spec) => {
   return new MovingPlatform(scene, spec.x, spec.y, {
     dx: Number(spec.dx ?? 0),
