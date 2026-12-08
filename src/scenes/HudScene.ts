@@ -89,12 +89,18 @@ export class HudScene extends Phaser.Scene {
 
     this.refreshStats();
 
-    this.unsubscribers.push(
-      bus.on('coins:changed', () => this.refreshStats()),
-      bus.on('score:changed', () => this.refreshStats()),
-      bus.on('lives:changed', () => this.refreshStats()),
-      bus.on('toast', ({ text }) => this.showToast(text)),
-    );
+   this.unsubscribers.push(
+  bus.on('coins:changed', () => {
+    this.refreshStats();
+    this.pulse(this.coinsText);
+  }),
+  bus.on('score:changed', () => {
+    this.refreshStats();
+    this.pulse(this.scoreText);
+  }),
+  bus.on('lives:changed', () => this.refreshStats()),
+  bus.on('toast', ({ text }) => this.showToast(text)),
+);
 
     if (level?.hint) {
       this.time.delayedCall(400, () => this.showToast(level.hint ?? ''));
@@ -136,6 +142,18 @@ export class HudScene extends Phaser.Scene {
     });
   }
 
+  private pulse(target: Phaser.GameObjects.Text): void {
+  this.tweens.killTweensOf(target);
+  target.setScale(1);
+
+  this.tweens.add({
+    targets: target,
+    scale: 1.25,
+    duration: 110,
+    yoyo: true,
+    ease: 'Back.Out',
+  });
+}
   private pauseGame(): void {
     if (this.scene.isPaused(SCENES.GAME)) return;
     this.scene.pause(SCENES.GAME);
